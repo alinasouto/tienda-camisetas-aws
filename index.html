@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda de camisetas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+        section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tienda de camisetas</h1>
+
+    <section>
+        <h2>Realizar pedido</h2>
+
+        <select id="producto">
+            <option>Camiseta blanca - 15 €</option>
+            <option>Camiseta negra - 15 €</option>
+            <option>Camiseta azul - 20 €</option>
+        </select>
+
+        <button onclick="crearPedido()">Comprar</button>
+        <p id="resultado"></p>
+    </section>
+
+    <section>
+        <h2>Consultar pedido</h2>
+
+        <input id="codigo" placeholder="Número de pedido">
+        <button onclick="consultarPedido()">Consultar</button>
+
+        <p id="estado"></p>
+    </section>
+
+    <script>
+        function crearPedido() {
+            let id = Date.now().toString();
+            let producto = document.getElementById("producto").value;
+
+            localStorage.setItem(id, producto);
+
+            document.getElementById("resultado").textContent =
+                "Pedido realizado. Número: " + id;
+        }
+
+        function consultarPedido() {
+            let id = document.getElementById("codigo").value;
+            let pedido = localStorage.getItem(id);
+
+            document.getElementById("estado").textContent =
+                pedido ? pedido + " | Estado: Pendiente" 
+                       : "Pedido no encontrado";
+        }
+    </script>
+
+</body>
+</html>
